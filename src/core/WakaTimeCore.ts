@@ -157,8 +157,13 @@ class WakaTimeCore {
 
     const projectNameFromList = this.getProjectNameFromList(url, settings);
 
+    // <<LAST_BRANCH>> resolves to the branch of the last heartbeat, which is only valid
+    // together with <<LAST_PROJECT>>. A custom project name would otherwise get the branch
+    // of an unrelated project open in an editor, so fall back to the domain instead.
+    const branch = heartbeat?.branch ?? (projectNameFromList ? getDomain(url) : '<<LAST_BRANCH>>');
+
     return {
-      branch: heartbeat?.branch ?? '<<LAST_BRANCH>>',
+      branch,
       category: heartbeat?.category,
       entity: heartbeat?.entity ?? entity,
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
